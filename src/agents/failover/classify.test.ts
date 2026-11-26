@@ -109,6 +109,14 @@ describe("failover classification", () => {
       },
     ],
     ["timeout", { message: "504 <!doctype html><html><body>Cloudflare</body></html>" }],
+    [
+      "auth_permanent",
+      {
+        message:
+          "Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access",
+        provider: "claude-cli",
+      },
+    ],
   ] satisfies [string | null, Signal | string, Options?][])(
     "classification policy: %s for %j",
     (reason, signal, opts?: Options) =>
